@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Course Enrollment API
 
 Companion project for Volume XXXI, *Spring Security Explained for Developers*. One small Spring Boot API, secured step by step through the guide.
@@ -158,3 +159,6 @@ npm run dev
 Open http://localhost:5173. The React app sends API requests to http://localhost:8083 by default. VITE_API_BASE_URL in frontend-react/.env.local can override it. See frontend-react/README.md and frontend-react/docs/API_INTEGRATION.md for setup and the actual endpoint contract.
 
 The default Spring Boot port remains 8080 when started without the VS Code launch profile; the local profile uses 8083 because 8080 is occupied on this machine.
+=======
+# CoursewayOnlineCourse
+>>>>>>> 4975c5c3c19ecdb9001d29e7ad54d591816267d0
