@@ -1,0 +1,8 @@
+# Profile "defaults": Boot's own security. The OAuth2 starters on the classpath
+# make Boot skip its generated user unless a spring.security.user.* property is
+# present, so the name is set here.
+# The password is left unset on purpose: Boot generates one and logs it at startup.
+spring:
+  security:
+    user:
+      name: user

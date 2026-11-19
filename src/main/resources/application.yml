@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: enroll
+  datasource:
+    url: jdbc:h2:file:./data/enroll
+    username: sa
+    password: ${APP_DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+app:
+  jwt:
+    # DEV ONLY default so the guide runs with zero setup. Never deploy with it.
+    # Override with the APP_JWT_SECRET environment variable (32+ characters).
+    secret: ${APP_JWT_SECRET:dev-only-secret-change-me-0123456789abcdef}
+    ttl: 15m

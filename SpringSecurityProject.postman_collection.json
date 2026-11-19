@@ -1,0 +1,59 @@
+{
+  "info": {
+    "_postman_id": "6e0a5b93-fc0a-4b24-8ce4-791c1ff3bd4f",
+    "name": "Spring Security Course Enrollment API",
+    "description": "API collection for the Spring Security course enrollment project. Select a seeded account login request to set the collection token automatically. Default base URL is http://localhost:8083. Seeded development passwords are documented in the project README.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8083" },
+    { "key": "token", "value": "" },
+    { "key": "courseId", "value": "1" },
+    { "key": "userId", "value": "1" },
+    { "key": "newUsername", "value": "newstudent" },
+    { "key": "newPassword", "value": "newstudent-pw" }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        { "name": "Register student", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"username\": \"{{newUsername}}\",\n  \"password\": \"{{newPassword}}\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/auth/register" } },
+        { "name": "Login student (asha)", "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["if (pm.response.code === 200) { pm.collectionVariables.set('token', pm.response.json().token); }"] } }], "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"username\": \"asha\",\n  \"password\": \"asha-dev-pw\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/auth/login" } },
+        { "name": "Login instructor (meera)", "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["if (pm.response.code === 200) { pm.collectionVariables.set('token', pm.response.json().token); }"] } }], "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"username\": \"meera\",\n  \"password\": \"meera-dev-pw\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/auth/login" } },
+        { "name": "Login admin", "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["if (pm.response.code === 200) { pm.collectionVariables.set('token', pm.response.json().token); }"] } }], "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin-dev-pw\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/auth/login" } }
+      ]
+    },
+    {
+      "name": "Account",
+      "item": [
+        { "name": "Get current user", "request": { "method": "GET", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] }, "url": "{{baseUrl}}/api/me" } },
+        { "name": "Get my enrollments (student)", "request": { "method": "GET", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] }, "url": "{{baseUrl}}/api/me/enrollments" } }
+      ]
+    },
+    {
+      "name": "Courses",
+      "item": [
+        { "name": "List courses", "request": { "method": "GET", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] }, "url": "{{baseUrl}}/api/courses" } },
+        { "name": "Get course", "request": { "method": "GET", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] }, "url": "{{baseUrl}}/api/courses/{{courseId}}" } },
+        { "name": "Create course (instructor)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] }, "body": { "mode": "raw", "raw": "{\n  \"title\": \"New Course\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/courses" } },
+        { "name": "Rename course (owner or admin)", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] }, "body": { "mode": "raw", "raw": "{\n  \"title\": \"Updated Course Title\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/courses/{{courseId}}" } },
+        { "name": "Delete course (admin)", "request": { "method": "DELETE", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] }, "url": "{{baseUrl}}/api/courses/{{courseId}}" } }
+      ]
+    },
+    {
+      "name": "Enrollments",
+      "item": [
+        { "name": "Enroll in course (student)", "request": { "method": "POST", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] }, "url": "{{baseUrl}}/api/courses/{{courseId}}/enrollments" } },
+        { "name": "Drop course (student, own enrollment)", "request": { "method": "DELETE", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] }, "url": "{{baseUrl}}/api/courses/{{courseId}}/enrollments/me" } },
+        { "name": "View course roster (owner or admin)", "request": { "method": "GET", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] }, "url": "{{baseUrl}}/api/courses/{{courseId}}/enrollments" } }
+      ]
+    },
+    {
+      "name": "Administration",
+      "item": [
+        { "name": "List users (admin)", "request": { "method": "GET", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] }, "url": "{{baseUrl}}/api/admin/users" } },
+        { "name": "Change user role (admin)", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] }, "body": { "mode": "raw", "raw": "{\n  \"role\": \"INSTRUCTOR\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/admin/users/{{userId}}/role" } }
+      ]
+    }
+  ]
+}

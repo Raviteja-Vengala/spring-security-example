@@ -1,0 +1,17 @@
+# Illustration for Chapter 15. Every secret comes from the environment, with no default.
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+app:
+  jwt:
+    secret: ${APP_JWT_SECRET}
+    ttl: 10m
+
+server:
+  forward-headers-strategy: framework

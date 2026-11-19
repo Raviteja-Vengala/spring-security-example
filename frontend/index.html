@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Course Enrollment: CORS demo</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+    input, button { font: inherit; padding: .3rem .6rem; margin: .2rem 0; }
+    pre { background: #f3f3f3; padding: .8rem; overflow: auto; min-height: 6rem; }
+  </style>
+</head>
+<body>
+  <h1>Course Enrollment API</h1>
+  <p>Served from <code>http://localhost:5173</code>, calling <code>http://localhost:8083</code>.
+     Different port means different origin, so the browser applies CORS.</p>
+
+  <p>
+    <input id="user" value="asha" aria-label="Username">
+    <input id="pass" value="asha-dev-pw" type="password" aria-label="Password">
+    <button id="login">Log in</button>
+  </p>
+  <p>
+    <button id="courses">GET /api/courses</button>
+    <button id="me">GET /api/me</button>
+    <button id="mine">GET /api/me/enrollments</button>
+  </p>
+  <pre id="out">Press a button.</pre>
+
+  <script>
+    const API = "http://localhost:8083";
+    let token = null;
+    const out = document.getElementById("out");
+
+    async function call(path, options = {}) {
+      const headers = { "Content-Type": "application/json" };
+      if (token) headers.Authorization = "Bearer " + token;
+      try {
+        const res = await fetch(API + path, { ...options, headers });
+        const text = await res.text();
+        out.textContent = res.status + " " + path + "\n" + text;
+        return text ? JSON.parse(text) : null;
+      } catch (err) {
+        out.textContent = "Request blocked or failed: " + err.message +
+          "\nOpen the browser console: a CORS error appears there.";
+      }
+    }
+
+    document.getElementById("login").onclick = async () => {
+      const body = JSON.stringify({
+        username: document.getElementById("user").value,
+        password: document.getElementById("pass").value });
+      const data = await call("/api/auth/login", { method: "POST", body });
+      if (data && data.token) token = data.token;
+    };
+    document.getElementById("courses").onclick = () => call("/api/courses");
+    document.getElementById("me").onclick = () => call("/api/me");
+    document.getElementById("mine").onclick = () => call("/api/me/enrollments");
+  </script>
+</body>
+</html>
